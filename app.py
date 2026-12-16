@@ -15,6 +15,7 @@ from validation import validation_page
 from assumptions import assumptions_page
 from siba_catalog import siba_catalog_page
 from tcc import tcc_page
+from future_outlook import show_future_outlook
 
 # ==================================================
 # PAGE CONFIGURATION
@@ -51,7 +52,8 @@ page = st.sidebar.radio(
         "Investigations",
         "Compare Runs",
         "Validation",
-        "Assumptions"
+        "Assumptions",
+        "Applications & Future Outlook"
     ],
     key="fuselab_navigation"
 )
@@ -93,7 +95,7 @@ if page == "Home":
 
     st.divider()
     highlights = st.columns(3)
-    highlights[0].metric("Laboratory pages", 9)
+    highlights[0].metric("Laboratory pages", 10)
     highlights[1].metric("Engineering missions", 6)
     highlights[2].metric("Verification tests", 7)
 
@@ -108,6 +110,7 @@ if page == "Home":
         ("Compare Runs", "Compare two independent sets of operating conditions and their thermal responses."),
         ("Validation", "Examine analytical agreement, numerical error, energy conservation and mass consistency."),
         ("Assumptions", "Review governing equations, material properties, boundary conditions and model limitations."),
+        ("Applications & Future Outlook", "Explore modern fuse applications, emerging protection technologies and future FuseLab development."),
     ]
     for i in range(0, len(modules), 2):
         columns = st.columns(2)
@@ -269,6 +272,9 @@ elif page == "Validation":
 
 elif page == "Assumptions":
     assumptions_page()
+
+elif page == "Applications & Future Outlook":
+    show_future_outlook()
 
 else:
     st.header(page)
